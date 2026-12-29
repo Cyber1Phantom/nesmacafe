@@ -3,8 +3,8 @@ const CAFE = {
   name: { ar: "كافيه نسمة", en: "Nesma Café" },
   tagline: { ar: "قهوة على مهلك", en: "Coffee, at your pace" },
   colors: { main: "#2b1d16", accent: "#e0b973" },
-  instagram: "https://instagram.com/alaswani8080",
-location: "https://maps.app.goo.gl/XXXX",
+  instagram: "https://instagram.com",
+location: "https://www.google.com/maps",
   sections: [
     { name: { ar: "قهوة", en: "Coffee" }, items: [
       { ar: "إسبريسو", en: "Espresso", price: 55 },
