@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Readex+Pro:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--main:#700d7d;--accent:#c8d99a;--bg:#f7f8f4;--ink:#24181f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 "Readex Pro",sans-serif}
+header{background:var(--main);color:#fff;padding:20px 20px 48px;text-align:center;border-radius:0 0 50% 50%/0 0 36px 36px}
+h1,h2{font-family:"El Messiri",serif;line-height:1.3}
+h1{font-size:2.6rem;color:var(--accent);margin-top:20px}
+button{display:block;margin-inline-start:auto;background:none;border:1px solid #fff6;color:#0f01a9ee;border-radius:20px;padding:4px 16px;font:inherit;cursor:pointer}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:12px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--main);border:1px solid var(--main);border-radius:20px;padding:4px 14px}
+main{max-width:560px;margin:auto;padding:0 20px 40px}
+h2{color:var(--main);font-size:1.7rem;margin:28px 0 8px}
+.item{padding:12px 0;border-bottom:1px solid #0001}
+.row{display:flex;justify-content:space-between;gap:16px;font-weight:500}
+.price{white-space:nowrap;color:var(--main)}
+small{display:block;opacity:.7}
+.item img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.best{background:#000b81e3;color:#c35f03d5;color:var(--main);font-size:.7rem;font-weight:500;border-radius:10px;padding:2px 8px;white-space:nowrap}
+footer{display:flex;gap:12px;justify-content:center;padding:0 20px 32px}
+footer a{background:var(--main);color:#00189ef1;text-decoration:none;border-radius:20px;padding:8px 22px}
+body{background:#16110e;color:#f3ece2}
+nav{background:#16110e}
+h2,.price{color:var(--accent)}
+nav a,#lang{color:#f3ece2;border-color:var(--accent)}
+.item{border-bottom:1px solid #000dcaed;padding:20px 0}
+footer a{footer a{background:#000cb6e3;color:#0000dae3}}
+.best{background:var(--accent);color:#0104b4e7}
+header{background:#7c2a01f4 !important}      /* الجزء اللي فوق */
+h1{color:#e0b973 !important}               /* اسم الكافيه */
+body,nav{background:#16110e !important}    /* باقي الصفحة */    
+nav a,#lang{color:#f3ece2 !important;border-color:#e0b973 !important}  /* الزراير */
+footer a{background:#11027e !important;color:#16110e !important}       /* انستا واللوكيشن */
+.best{background:#ff660057 !important;color:#fff !important}             /* الأكثر طلبا */
+</style>
+</head>
+<body>
+<header><button id="lang" type="button"></button><h1 id="name"></h1><p id="tag"></p></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer id="links"></footer>
+<script src="menu.js"></script>
+<script>
+let l = "ar";
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+root.style.setProperty("--main", CAFE.colors.main);
+root.style.setProperty("--accent", CAFE.colors.accent);
+function draw(){
+  const ar = l === "ar";
+  root.lang = l; root.dir = ar ? "rtl" : "ltr";
+  document.title = $("name").textContent = CAFE.name[l];
+  $("tag").textContent = CAFE.tagline[l];
+  $("lang").textContent = ar ? "English" : "عربي";
+  $("nav").innerHTML = CAFE.sections.map((s,i) => `<a href="#s${i}">${s.name[l]}</a>`).join("");
+  $("links").innerHTML = [[CAFE.instagram, ar ? "إنستجرام" : "Instagram"], [CAFE.location, ar ? "اللوكيشن" : "Location"]]
+    .filter(x => x[0]).map(x => `<a href="${x[0]}" target="_blank" rel="noopener">${x[1]}</a>`).join("");
+  $("menu").innerHTML = CAFE.sections.map((s,i) => `<section id="s${i}"><h2>${s.name[l]}</h2>` +
+    s.items.map(x => {
+      const d = ar ? x.dAr : x.dEn;
+      return `<div class="item">${x.img ? `<img src="${x.img}" alt="${x[l]}" loading="lazy">` : ""}<div class="row"><span>${x[l]}${x.best ? ` <b class="best">${ar ? "الأكثر طلباً" : "Best seller"}</b>` : ""}</span><span class="price">${x.price} ${ar ? "ج.م" : "EGP"}</span></div>${d ? `<small>${d}</small>` : ""}</div>`;
+    }).join("") + "</section>").join("");
+}
+$("lang").onclick = () => { l = l === "ar" ? "en" : "ar"; draw(); };
+draw();
+</script>
+</body>
+</html>
